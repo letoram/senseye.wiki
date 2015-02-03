@@ -6,15 +6,15 @@ Examples
 These are some quick pictures that illustrate some of the currently available
 sensors to taunt those that fail to download/build/compile/run senseye.
 
-![fsense, hilbert and pointcloud](images/fsense_hilbert_pcloud.png)
+![fsense_pointcloud](images/fsense_hilbert_pcloud.png)
 
 The image above shows the fsense sensor looking at the included testing binary
 (tests/test.bin). The distinguishing feature is the seekable control window
 (in noisy green on the left hand side) that also shows a preview of the file.
 
-![fsense, ascii and histogram highlight](images/fsense_ascii_highlight.png)
-![psense, unknown structure](images/psense_structure.png)
-![msense, hilbert zoom](images/msense_hilbert_zoom.png)
+![fsense_highlight](images/fsense_ascii_highlight.png)
+![psense_unknownstructure](images/psense_structure.png)
+![msense_hilbertzoom](images/msense_hilbert_zoom.png)
 
 Overview
 =====
