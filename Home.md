@@ -1,31 +1,44 @@
 Welcome to the senseye wiki!
 
-Examples
-=====
+Chose your destiny:
 
-These are some quick pictures that illustrate some of the currently available
-sensors to taunt those that fail to download/build/compile/run senseye.
+[Examples](#examples) of use (with screenshots).
 
-![fsense_pointcloud](images/fsense_hilbert_pcloud.png)
+[Overview](#overview) of components (moving parts).
+
+[Roadmap](#roadmap) ideas for the future (what may or may not happen).
+
+### Examples<a name="examples"></a>
+
+These are some quick pictures that illustrate some of the currently available 
+sensors, presented mostly to taunt those that fail to download/build/compile/run senseye by themselves.
+
+![FSense, Hilbert Curve and Point Cloud](https://github.com/letoram/senseye/wiki/images/fsense_hilbert_pcloud.png)
 
 The image above shows the fsense sensor looking at the included testing binary
 (tests/test.bin). The distinguishing feature is the seekable control window
-(in noisy green on the left hand side) that also shows a preview of the file.
+(in noisy green on the left hand side) that also shows a preview of the file and a white tinted box estimating current offset and relative size. The data-window has its data mapped to a hilbert curve, and the red colored regions have higher entropy than the green ones. The little text counter below is an estimate of the base file offset of the visible region. To the right of the control  region is a (normalized) histogram showing how often each distinct 8-bit value is presented (from 0 leftmost to 255 rightmost) in the input data. Below the data window is a point cloud representation of each data triple (first byte X, second byte Y, third byte Z) that here has the rather distinct pattern of an uncompressed image.
 
-![fsense_highlight](images/fsense_ascii_highlight.png)
-![psense_unknownstructure](images/psense_structure.png)
-![msense_hilbertzoom](images/msense_hilbert_zoom.png)
+![fsense_highlight](https://github.com/letoram/senseye/wiki/images/fsense_ascii_highlight.png)
 
-Overview
-=====
+This picture shows the same general setup but with a different coloring shader in the data window that highlights the last clicked histogram bin (so we can see where in the data block a specific value is occuring) and the distinct pattern in the point cloud hints that we are dealing with some ASCII text.
+
+![msense_hilbertzoom](https://github.com/letoram/senseye/wiki/images/msense_hilbert_zoom.png)
+
+The image above shows a different sensor, _msense_ that looks at live memory regions from running processes. The control window lists the currently mapped pages (with mapped files excluded), color coded by the current access mode. The green box indicates the currently selected page, and if you press enter a new data window will appear with the contents at the base of this page. The greyscale window to the right is a sparesly packed (only luminance preserved in the color channels), hilbert curve mapped magnified subset of a page (click- drag/release in a data window allows you to zoom subareas). The colored window to the right is a tightly packed (only alpha channel is used to convey metadata), wrap around mapped view of another page.
+
+![psense_unknownstructure](https://github.com/letoram/senseye/wiki/images/psense_structure.png)
+
+This last image shows the _psense_ (pipe, for streaming data) sensor exploring /dev/sda1 on some computer where we have encountered an interesting looking, yet unclassified, structure. The red/yellow color coded data only indicates entropy and the small green control window indicates that the pipe is still alive (turns red at EOF).
+
+## Overview<a name="overview"></a>
 
 The following figure shows how the different parts interact and what part
 is responsible for what feature.
 
 ![senseye, overview](images/overview.png)
 
-Roadmap
-=====
+## Roadmap<a name="roadmap"></a>
 
 The project is still in its infancy, and due to the rather experimental nature,
 a lot of ideas that probably won''t really pan out are still on the table, so
