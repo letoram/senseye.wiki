@@ -40,7 +40,7 @@ This last image shows the _psense_ (pipe, for streaming data) sensor exploring /
 The following figure shows how the different parts interact and what part
 is responsible for what feature.
 
-![senseye, overview](images/overview.png)
+![senseye, overview](https://github.com/letoram/senseye/wiki/images/overview.png)
 
 ## Roadmap<a name="roadmap"></a>
 
