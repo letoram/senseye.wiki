@@ -42,6 +42,9 @@ is responsible for what feature.
 
 ![senseye, overview](https://github.com/letoram/senseye/wiki/images/overview.png)
 
+Little should come as a surprise here, each sensor works as its own separate process with 1:1 relationship
+between data source and sensor. It connects to the senseye UI through the arcan shared memory interface that uses a domain socket for handle passing and initial connection negotiation, and a shared memory segment for everything else. Arcan, in turn, provides the audio/video/input abstractions and system integration along with the Lua scripting interface and support scripts for mouse gestures, primitive UI components and window management. Lastly, the Senseye application itself ties it all together.
+
 ## Roadmap<a name="roadmap"></a>
 
 The project is still in its infancy, and due to the rather experimental nature,
@@ -81,6 +84,20 @@ than specific focused development.
  be fixed in the near future, so when that is over and done with - we can
  probably get away with a patched version of msense and updates to the build
  system.
+
+ * Shader Construction UI - Currently, there are sets of predefined static shaders
+ for the datawindow, the histogram and the point cloud. These should really be
+ user-definable at runtime with caching common configuations, allowing the user
+ to specify a combination of displacement (vertex stage), coloring (fragment stage),
+ and highlighting (fragement stage).
+
+ * Sound support - The data channel is in place and working, but currently there
+ is nothing mapped (and the softsynth properties of arcan need improvement) in terms
+ of finding aural representations for some data.
+
+ * Recording / remoting features - The engine already support video recording, streaming
+ and remoting. The features are, however, not mapped or integrated in a way that makes
+ sense.
 
  * Pretty Version - Arcan has native X-less support on the raspberry pi platform
  and hacking together a non-interactive version of senseye with more focus
