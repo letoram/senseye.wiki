@@ -16,7 +16,7 @@ It is based on a main UI application (see the examples below) that acts as a nav
 
 ### Examples<a name="examples"></a>
 
-These are some quick pictures that illustrate some of the currently available 
+These are some quick pictures that illustrate some of the currently available
 sensors, presented mostly to taunt those that fail to download/build/compile/run senseye by themselves.
 
 ![FSense, Hilbert Curve and Point Cloud](https://github.com/letoram/senseye/wiki/images/fsense_hilbert_pcloud.png)
@@ -61,14 +61,6 @@ than specific focused development.
  would be both useful and easy to add. Slightly more difficult would be to
  add this to the point cloud view so that each update is added as separate
  Z- planes (up to a limit of course) so the _box_ becomes more of a time-frame.
-
- * Capstone / disassembly support for msense on +x pages. This would likely
- also require some heuristics / statistics for guessing instruction set and
- offsets. By classifying instructions (possibly re-using what is already in
- capstone) and encoding these in the alpha channel of the packed output image,
- the existing alpha-LUT coloring could be used to find visually distinguishing
- patterns between idiomatic expressions, calling conventions, arithmetic
- operations and so on.
 
  * External integration. Since sensors are already rather losely coupled to
  the senseye application and the whole statistics/transfer semantics is kept
