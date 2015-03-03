@@ -35,7 +35,11 @@ The image above shows a different sensor, _msense_ that looks at live memory reg
 
 ![psense_unknownstructure](https://github.com/letoram/senseye/wiki/images/psense_structure.png)
 
-This last image shows the _psense_ (pipe, for streaming data) sensor exploring /dev/sda1 on some computer where we have encountered an interesting looking, yet unclassified, structure. The red/yellow color coded data only indicates entropy and the small green control window indicates that the pipe is still alive (turns red at EOF).
+The image above shows the _psense_ (pipe, for streaming data) sensor exploring /dev/sda1 on some computer where we have encountered an interesting looking, yet unclassified, structure. The red/yellow color coded data only indicates entropy and the small green control window indicates that the pipe is still alive (turns red at EOF).
+
+![translators](https://github.com/letoram/senseye/wiki/images/translators.png)
+
+In the image above, things get more busy. Here we have activated translators for ASCII and Disassembly (that uses two instances of capstone, one for x86-64 and one for arm-v8), these are dynamically updated whenever the data window is updated from navigation, or when a specific position is set as base offset (shift+left click).
 
 ## Overview<a name="overview"></a>
 
@@ -45,7 +49,8 @@ is responsible for what feature.
 ![senseye, overview](https://github.com/letoram/senseye/wiki/images/overview.png)
 
 Little should come as a surprise here, each sensor works as its own separate process with 1:1 relationship
-between data source and sensor. It connects to the senseye UI through the arcan shared memory interface that uses a domain socket for handle passing and initial connection negotiation, and a shared memory segment for everything else. Arcan, in turn, provides the audio/video/input abstractions and system integration along with the Lua scripting interface and support scripts for mouse gestures, primitive UI components and window management. Lastly, the Senseye application itself ties it all together.
+between data source and sensor. It connects to the senseye UI through the arcan shared memory interface that uses a domain socket for handle passing and initial connection negotiation, and a shared memory segment for everything else. Arcan, in turn, provides the audio/video/input abstractions and system integration along with the Lua scripting interface and support scripts for mouse gestures, primitive UI components and window management. Translators are used to provide information domain specific interpretation and higher-level representation (decoded images, audio playback, disassembly, ascii, ...).
+Lastly, the Senseye application itself ties it all together.
 
 ## Roadmap<a name="roadmap"></a>
 
