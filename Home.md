@@ -4,6 +4,8 @@ Senseye is a tool for for monitoring, analyzing and visualizing everything from 
 
 It is based on a main UI application (see the examples below) that acts as a navigation hub of sorts, to which we connect a bunch of sensors. Each sensor provides a control window (delete the window, kill the sensor process) and one or several data windows (2D representation). Each data window provides you with different views (e.g. 3D point cloud) and statistical tools (e.g. histogram) and some controls for hinting how the sensor should sample, pack and transfer data.
 
+[Features](#features) list
+
 [Demo Video](https://www.youtube.com/watch?v=ALA1W-BL8fA) on youtube.
 
 [Examples](#examples) of use (with screenshots).
@@ -12,7 +14,30 @@ It is based on a main UI application (see the examples below) that acts as a nav
 
 [Explanation](#explanation) of menus and more hidden features.
 
-[Roadmap](#roadmap) ideas for the future (what may or may not happen).
+[Roadmap](#roadmap) ideas for the future (may or may not happen).
+
+### Features<a name="features"></a>
+
+**Data Sources:**
+* Static Files (sense_file)
+* Live-Memory (sense_mem), through /proc/pid/maps currently
+* Streams (sense_pipe)
+
+**Visual/Statistical Tools:**
+* Distance Trackers
+* Pattern Matching/Searching
+* Histogram
+* Shannon Entropy
+* Byte-sequence highlighting
+* 3D Point Clouds
+* Space-filling curves
+* n-Grams
+* Byte-Class Colorization
+
+**Higher Level Analyzers:**
+* Disassembly (using Capstone)
+* ASCII- text
+* Pipe- based custom classifier (e.g. /usr/bin/file)
 
 ### Examples<a name="examples"></a>
 
@@ -52,7 +77,7 @@ Little should come as a surprise here, each sensor works as its own separate pro
 between data source and sensor. It connects to the senseye UI through the arcan shared memory interface that uses a domain socket for handle passing and initial connection negotiation, and a shared memory segment for everything else. Arcan, in turn, provides the audio/video/input abstractions and system integration along with the Lua scripting interface and support scripts for mouse gestures, primitive UI components and window management. Translators are used to provide information domain specific interpretation and higher-level representation (decoded images, audio playback, disassembly, ascii, ...).
 Lastly, the Senseye application itself ties it all together.
 
-## Roadmap<a name="roadmap"></a>
+### Features<a name="roadmap"></a>
 
 The project is still in its infancy, and due to the rather experimental nature,
 a lot of ideas that probably won''t really pan out are still on the table, so
@@ -60,23 +85,22 @@ take this with a big nip of salt -- the development plan is not as rigid as
 the one for Arcan and is more layed out as a set of _would this be nice_ ideas
 than specific focused development.
 
- * Delta tracking and delta matching. For both msense and psense, it would
- be interesting to have a stronger way of showing changes over time. Being
- able to take a reference copy of the current state and then do on-GPU diff
- would be both useful and easy to add. Slightly more difficult would be to
- add this to the point cloud view so that each update is added as separate
- Z- planes (up to a limit of course) so the _box_ becomes more of a time-frame.
+ * Delta tracking and delta matching. The point-cloud / 3D representation is
+ stronger when it comes to illustrating changes over time, but that is currently
+ unused and should be explored further.
 
  * External integration. Since sensors are already rather losely coupled to
  the senseye application and the whole statistics/transfer semantics is kept
  mostly in check in the senseye.c / rwstat.c parts, adding tighter integration
- to the usual set of tools (qemu, gdb, ida, ...) would be nice. This should
- be done bidirectionally using a dblclick- handler in the data window that push
- a _goto x_ kind of request to the external process.
+ to the usual set of tools (radare, qemu, ida, ...) would be nice. Both as data
+ sources and as high-level translators.
 
  * Parasitic version of msense. Using proc/maps is a rather dull way of grabbing
  process memory and there is a whole lot of tricks that could be explored on
- less cooperative programs ;-)
+ less cooperative programs.
+
+ * DWARF- parsing translator. Especially for msense, it would be extremely useful
+ to be able to quickly lookup symbols for areas being explored.
 
  * Bringing back windows support. This is mostly an Arcan thing in that the
  windows platform port is rather murky and in disarray. This is scheduled to
@@ -90,17 +114,18 @@ than specific focused development.
  to specify a combination of displacement (vertex stage), coloring (fragment stage),
  and highlighting (fragement stage).
 
- * Sound support - The data channel is in place and working, but currently there
- is nothing mapped (and the softsynth properties of arcan need improvement) in terms
- of finding aural representations for some data.
+ * Sound support - The streaming audio data channel is in place and working, but
+ currently there is nothing mapped (and the softsynth properties of arcan need
+ improvement) in terms of finding aural representations for some data.
 
- * Recording / remoting features - The engine already support video recording, streaming
- and remoting. The features are, however, not mapped or integrated in a way that makes
- sense.
-
- * Pretty Version - Arcan has native X-less support on the raspberry pi platform
- and hacking together a non-interactive version of senseye with more focus
- on visual effects (bloom, trails, blending, shifting palettes, coordinate
- system transforms etc.) could make psense + netcat to show that information,
+ * Pretty Version - Arcan has native X-less support on the raspberry pi platform and
+ several others, hacking together a non-interactive version of senseye with more focus
+ on visual effects (bloom, trails, blending, shifting palettes, coordinate system 
+ transforms etc.) could make psense + netcat to show that information,
  indeed, is beautiful (and would be cool as a digital photo-frame kind of thing
  in place of the wallpaper displays that sci-fi promised us ..)
+
+ * Networked data gathering, streaming workflow - Arcan already has support for both
+ streaming encoded video and networked discovery and sharing. This support is not good
+ enough to be used here, but soon enough it should be possible to have data sources and
+ translators running on separate machines.
