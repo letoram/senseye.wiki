@@ -18,7 +18,7 @@ Get an [Overview](#overview) of components (moving parts).
 Follow the link coupled with each feature entry to get a more detailed description about each feature and its current status.
 
 **Sensors:**
-_Sensors_ or _senses_ provides samples of raw data that act as input to other analysis steps. They cover basic control e.g. regulating how large a window should be sampled, periodical refreshing, searching/stepping and so on.
+_Sensors_ or _senses_ provides samples of raw data that act as input to other analysis steps. They cover basic control e.g. regulating how large a window should be sampled, periodical refreshing, playback/searching/stepping and so on.
 
 * [Static Files](wiki/Sense_File)
 * [Live-Memory] (wiki/Sense_Mem)
@@ -46,6 +46,17 @@ These are similar to sensors in the sense that you manually and explicitly chose
 * [HEX- and numeric view](wiki/Xlt_Hex)
 * [Pipe- based custom classifier](wiki/Xlt_Pipe)
 
+## Overview<a name="overview"></a>
+
+The following figure shows how the different parts interact and what part
+is responsible for what feature.
+
+![senseye, overview](https://github.com/letoram/senseye/wiki/images/overview.png)
+
+Little should come as a surprise here, each sensor works as its own separate process with 1:1 relationship
+between data source and sensor. It connects to the senseye UI through the arcan shared memory interface that uses a domain socket for handle passing and initial connection negotiation, and a shared memory segment for everything else. Arcan, in turn, provides the audio/video/input abstractions and system integration along with the Lua scripting interface and support scripts for mouse gestures, primitive UI components and window management. Translators are used to provide information domain specific interpretation and higher-level representation (decoded images, audio playback, disassembly, ascii, ...).
+Lastly, the Senseye application itself ties it all together.
+
 ### Examples<a name="examples"></a>
 
 These are some quick pictures that illustrate some of the currently available
@@ -72,17 +83,6 @@ The image above shows the _pipe_ (sensor exploring /dev/sda1 on some computer wh
 ![translators](https://github.com/letoram/senseye/wiki/images/translators.png)
 
 In the image above, things get more busy. Here we have activated translators for ASCII and Disassembly (that uses two instances of capstone, one for x86-64 and one for arm-v8), these are dynamically updated whenever the data window is updated from navigation, or when a specific position is set as base offset (shift+left click).
-
-## Overview<a name="overview"></a>
-
-The following figure shows how the different parts interact and what part
-is responsible for what feature.
-
-![senseye, overview](https://github.com/letoram/senseye/wiki/images/overview.png)
-
-Little should come as a surprise here, each sensor works as its own separate process with 1:1 relationship
-between data source and sensor. It connects to the senseye UI through the arcan shared memory interface that uses a domain socket for handle passing and initial connection negotiation, and a shared memory segment for everything else. Arcan, in turn, provides the audio/video/input abstractions and system integration along with the Lua scripting interface and support scripts for mouse gestures, primitive UI components and window management. Translators are used to provide information domain specific interpretation and higher-level representation (decoded images, audio playback, disassembly, ascii, ...).
-Lastly, the Senseye application itself ties it all together.
 
 ### Roadmap<a name="roadmap"></a>
 
