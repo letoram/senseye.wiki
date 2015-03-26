@@ -84,7 +84,9 @@ Little should come as a surprise here, each sensor works as its own separate pro
 between data source and sensor. It connects to the senseye UI through the arcan shared memory interface that uses a domain socket for handle passing and initial connection negotiation, and a shared memory segment for everything else. Arcan, in turn, provides the audio/video/input abstractions and system integration along with the Lua scripting interface and support scripts for mouse gestures, primitive UI components and window management. Translators are used to provide information domain specific interpretation and higher-level representation (decoded images, audio playback, disassembly, ascii, ...).
 Lastly, the Senseye application itself ties it all together.
 
-### Features<a name="roadmap"></a>
+### Roadmap<a name="roadmap"></a>
+
+This section provides a rough outline of what features are planned for which upcoming release.
 
 ## 0.3
 
