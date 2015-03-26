@@ -1,16 +1,20 @@
-Welcome to the Senseye wiki!
+**Welcome to the Senseye wiki!**
 
-Senseye is a tool for for monitoring, analyzing and visualizing everything from static files and crash dumps to live data flows and application dynamic memory. Background-wise, it is losely mentioned in a rather confusing article I wrote a few years back (search around for _Retooling and Securing Systemic Debugging_) as part of some thesis work, and later influenced on ideas presented in [Voyage of the reverser](https://www.youtube.com/watch?v=T3qqeP4TdPA)  by _Sergey Bratus_ and _Greg Conti_, and on Christopher Domas work on _Cantor Dust_.
+Senseye is a tool for for monitoring, analyzing and visualizing everything from static files and crash dumps to live data flows and application dynamic memory. Background-wise, it is loosely mentioned in a rather confusing article I wrote a few years back (search around for _Retooling and Securing Systemic Debugging_) as part of some thesis work and an extension of rough sketches in [Systemic Software Debugging](http://www.systemicsoftwaredebugging.com), and later influenced on ideas presented in [Voyage of the reverser](https://www.youtube.com/watch?v=T3qqeP4TdPA) by _Sergey Bratus_ and _Greg Conti_, and on Christopher Domas work on _Cantor Dust_ (which also takes inspiration from [Aldo Cortesis](http://corte.si) visualization works).
 
-It is based on a main UI application (see the examples below) that act as a navigation hub of sorts, to which we connect a bunch of sensors. Each sensor provides a control window (delete the window, kill the sensor process) and one or several data windows (2D representation). Each data window provides you with different views (e.g. 3D point cloud) and statistical tools (e.g. histogram) and some controls for hinting how the sensor should sample, pack and transfer data.
+It is based on a main UI application (see the examples below) that act as a navigation hub of sorts. By itself, it does very little -- we first need to connect a bunch of sensors. Each sensor provides a control window (delete the window, kill the sensor process) and one or several data windows (2D byte- level visualizations).
 
-Links / Shortcuts:
+From a data window, you can then adjust how information should be sampled, mapped and packed, or add additional views (e.g. 3D point cloud) and statistical tools (e.g. histogram and byte- distance trackers).
+
+The primary purpose of these visualizations is to help isolate, identify/classify and filter/extract interesting blocks of data. These can then be connected to more abstract _translators_ that provide higher level representations (e.g. text, disassembly, ...).
+
+**Links / Shortcuts:**
 
 See a [Demo Video](https://www.youtube.com/watch?v=ALA1W-BL8fA) on youtube.
 
-Look through [Examples](#examples) of use (with screenshots).
-
 Get an [Overview](#overview) of components (moving parts).
+
+Look through [Examples](#examples) of use (with screenshots).
 
 [Roadmap](#roadmap) of upcoming releases and ideas for the future (may or may not happen).
 
@@ -49,7 +53,7 @@ These are similar to sensors in the sense that you manually and explicitly chose
 ## Overview<a name="overview"></a>
 
 The following figure shows how the different parts interact and what part
-is responsible for what feature.
+is responsible for which feature.
 
 ![senseye, overview](https://github.com/letoram/senseye/wiki/images/overview.png)
 
@@ -130,21 +134,21 @@ This section provides a rough outline of what features are planned for which upc
 
 **Other ideas on the backburner that may/may not happen:**
 
- * Parasitic version of memory sensor. Using proc/maps is a rather dull way of grabbing
+ * _Parasitic version of memory sensor_ - Using proc/maps is a rather dull way of grabbing
  process memory and there is a whole lot of tricks that could be explored on
  less cooperative programs.
 
- * Shader Construction UI - Currently, there are sets of predefined static shaders
+ * _Shader Construction UI_ - Currently, there are sets of predefined static shaders
  for the data window, the histogram and the point cloud. These should really be
  user-definable at runtime with caching common configuations, allowing the user
  to specify a combination of displacement (vertex stage), coloring (fragment stage),
  and highlighting (fragement stage).
 
- * Sound support - The streaming audio data channel is in place and working, but
+ * _Sound support_ - The streaming audio data channel is in place and working, but
  currently there is nothing mapped (and the softsynth properties of arcan need
  improvement) in terms of finding aural representations for some data.
 
- * Pretty Version - Arcan has native X-less support on the raspberry pi platform and
+ * _Pretty Version_ - Arcan has native X-less support on the raspberry pi platform and
  several others, hacking together a non-interactive version of senseye with more focus
  on visual effects (bloom, trails, blending, shifting palettes, coordinate system 
  transforms etc.) could make psense + netcat to show that information,
