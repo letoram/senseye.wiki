@@ -49,7 +49,7 @@ analysis steps. They cover basic control e.g. regulating how large a window
 should be sampled, periodical refreshing, searching/stepping and so on.
 
 * [Static Files](wiki/Sense_File)
-* [Multiple Files](wiki/Sense/MFile)
+* [Multiple Files](wiki/Sense_MFile)
 * [Live-Memory] (wiki/Sense_Mem)
 * [Streams] (wiki/Sense_Pipe)
 
