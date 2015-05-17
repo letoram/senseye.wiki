@@ -16,6 +16,11 @@ tiles are both configurable).
 
 Meta + number- keys can also be used to quick-zoom to a specific tile.
 
+The secondary window here highlights common or deviating parts of each tile.
+Using the cycle- mode button, colors can be inverting from highlighting common
+values (bright green equals a 100% match between tiles) and deviating (bright
+green is a complete mismatch)
+
 ## Caveats
 
  * Mapping to translators is fairly unreliable as the border and tile- format
