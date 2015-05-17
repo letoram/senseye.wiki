@@ -32,3 +32,7 @@ force- align to a 512-byte boundary (default map to a).
 
  * 0.3, using a map with metadata of read(), write() and seek() calls to replay
  the access timeline to simulate the I/O behavior some specific application had.
+
+ * Allow a secondary overlay file to be specified (one that is of the same size
+ as the one being studied), that is used to highlight changes both in preview and
+ in alpha-channel for meta-data.
