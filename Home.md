@@ -48,7 +48,7 @@ connected senses.
 * [Histogram](wiki/Vis_Histogram)
 * [Entropy / Alpha Metadata](wiki/Vis_Alpha)
 * [Raw- Image decoding](wiki/Pictune)
-* [Byte-sequence highlighting](wiki/Vis_Sequence#byteseq)
+* [Byte-sequence highlighting](wiki/Vis_Histogram#byteseq)
 * [3D Views](wiki/Vis_3D)
 * [Mapping Modes](wiki/Vis_Map)
 * [Custom Colorization](wiki/Vis_Color)
@@ -137,11 +137,12 @@ and one for arm-v8), these are dynamically updated whenever the data window is
 updated from navigation, or when a specific position is set as base offset
 (shift+left click).
 
-This section provides a rough outline of what features are planned for which upcoming release.
+This section provides a rough outline of what features are planned for which
+upcoming release.
 
 ## 0.3
 
- * _Visual replay support in sense\_file_ - taking a file with a list of
+ * _Visual replay support in sense\_file - taking a file with a list of
  timestamp,offset,requested,written/read, support drawing data flow in the
  preview window and/or controlling the data window stepping to mimic behavior
  of previous recordings (like strace on open/close/read/write)
@@ -159,16 +160,20 @@ This section provides a rough outline of what features are planned for which upc
  that in a high level translator to see what data maps to where, possibly
  with the option to set data watchpoints for triggering new samples.
 
-* _Common image format translator_ - A translator that looks for magic values
+ * _Common image format translator_ - A translator that looks for magic values
  to common image formats, runs them through some suitable decoder and
  displays the result in the output window.
 
-* _Lockstep mfile_ - Add support for mfile to step the different tiles at
+ * _Lockstep mfile_ - Add support for mfile to step the different tiles at
  different times in order to align
 
  * _Windows port_ - This release should be somewhat after Arcan 0.5, where the
  windows support is improved enough to cover the features that Senseye
  requires.
+
+ * _Complete Help Support_ - 0.2 added a quick keybinding help item that shows
+ a generic overview of the most important keybindings. This should be extended
+ to context-specific completion for translator/sensor/tool specific bindings.
 
 ## 0.4
 

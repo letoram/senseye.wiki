@@ -7,7 +7,7 @@ a, likely familiar, hex representation based grid.
 
 ## Additional Control
 
-The arrow keys can be used to navigate the view window, and the TAB key can be
+The arrow keys can be used to move the cursor, and the TAB key can be
 used to switch between different decoding views.
 
 ## Planned Changes

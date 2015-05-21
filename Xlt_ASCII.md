@@ -2,11 +2,11 @@
 
 This translator provides a simple 7-bit ASCII view.
 
-![disassembly_ss](https://github.com/letoram/senseye/wiki/images/ss_ascii.png)
+![ascii_ss](https://github.com/letoram/senseye/wiki/images/ss_ascii.png)
 
 ## Additional Control
 
-The arrow keys can be used to move the cursor, and the TAB key can be
+The arrow keys can be used to move the sample window, and the TAB key can be
 used to switch between different line-feed management modes.
 
 ## Planned Changes
