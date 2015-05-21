@@ -47,7 +47,7 @@ connected senses.
 * [Pattern Matching/Searching](wiki/Vis_PatternMatching)
 * [Histogram](wiki/Vis_Histogram)
 * [Entropy / Alpha Metadata](wiki/Vis_Alpha)
-* [Raw- Image decoding](wiki/Pictune)
+* [Raw- Image decoding](wiki/Vis_Pictune)
 * [Byte-sequence highlighting](wiki/Vis_Histogram#byteseq)
 * [3D Views](wiki/Vis_3D)
 * [Mapping Modes](wiki/Vis_Map)

@@ -3,7 +3,7 @@
 This tool can be accessed in most data- windows by bringing up the context
 menu (right-click) and select the view/Alpha option.
 
-![ss_alpha](https://github.com/letoram/senseye/wiki/images/ss_alpha.png)
+![ss_alpha](https://github.com/letoram/senseye/wiki/images/ss_amap.png)
 
 An early design consideration was that by default, r, g and b channels in
 the sampled sensor data should contain actual byte- values and reserve the

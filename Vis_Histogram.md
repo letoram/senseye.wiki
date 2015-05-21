@@ -4,7 +4,7 @@ This tool can be accessed in most data- windows by bringing up the context
 menu (right-click) and select the view/Distance Tracker option. It is strongly
 recommended that the packing mode is set to 1bpp.
 
-![ss_histogram](https://github.com/letoram/senseye/wiki/images/ss_histogram.png)
+![ss_histogram](https://github.com/letoram/senseye/wiki/images/ss_histogram_highlight.png)
 
 This view shows the normalized frequency of occurence for each possible byte
 value.
@@ -15,6 +15,8 @@ By switching the color mode of the data window to _histogram highlighting_ mode,
 the currently selected bin will be highlighted with green. If you then left-click
 a bin, the bin value will be added to a sequence stack and assigned a unique
 color.
+
+![ss_histoseq](https://github.com/letoram/senseye/wiki/images/ss_histogram_sequence.png)
 
 In this way, you can quickly identify frequently occuring byte-sequences,
 and combined with the distance tracking tool, measure and look for TLV- style
