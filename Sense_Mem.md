@@ -35,5 +35,8 @@ forwards in page-aligned sample-window sizes.
 
 * Using ptrace- style interfaces for acquiring data and for setting watchpoints
 
+* Set an aggregate view that provides a fsense- like preview and allows the
+  data view to jump between segments at will.
+
 * Using remapped shared memory- tricks for improving acquisition speed but
  sacrificing transparency.

@@ -1,7 +1,9 @@
 **Welcome to the Senseye wiki!**
 
-Senseye is a tool for for monitoring, analyzing and visualizing everything from
-static files and crash dumps to live data flows and application dynamic memory.
+Senseye is a suite of tools for for monitoring, analyzing and visualizing
+everything from static files and crash dumps to live data flows and
+application dynamic memory.
+
 Background-wise, it is losely mentioned in a rather confusing article I wrote a
 few years back (search around for _Retooling and Securing Systemic Debugging_)
 as part of some thesis work, and later influenced on ideas presented in [Voyage
@@ -10,23 +12,6 @@ Bratus_ and _Greg Conti_, and on Christopher Domas work on _Cantor Dust_
 which also takes inspiration from [Aldo Cortesi](http://corte.si)s visualization
 works.
 
-It is based on a main UI application (see the examples below) that act as a
-navigation hub of sorts, to which we connect a bunch of sensors. Each sensor
-provides a control window (delete the window, kill the sensor process) and one
-or several data windows (2D representation). Each data window provides you with
-different views (e.g. 3D point cloud) and statistical tools (e.g. histogram)
-and some controls for hinting how the sensor should sample, pack and transfer
-data.
-
-From a data window, you can then adjust how information should be sampled,
-mapped and packed, or add additional views (e.g. 3D point cloud) and
-statistical tools (e.g. histogram and byte- distance trackers).
-
-The primary purpose of these visualizations is to help isolate,
-identify/classify and filter/extract interesting blocks of data. These can then
-be connected to more abstract _translators_ that provide higher level
-representations (e.g. text, disassembly, ...).
-
 **Links / Shortcuts:**
 
 See a [Demo Video](https://www.youtube.com/watch?v=ALA1W-BL8fA) on youtube.
@@ -34,7 +19,7 @@ See a [Demo Video](https://www.youtube.com/watch?v=ALA1W-BL8fA) on youtube.
 Get an [Overview](#overview) of components (moving parts).
 
 Browse through a list of [Features](#features) with links to details on how
-they work.
+they work, planned changes and suggestions to what they can be used for.
 
 [Roadmap](#roadmap) of upcoming releases and ideas for the future (may or may
 not happen).
@@ -51,7 +36,6 @@ should be sampled, periodical refreshing, searching/stepping and so on.
 * [Static Files](wiki/Sense_File)
 * [Multiple Files](wiki/Sense_MFile)
 * [Live-Memory] (wiki/Sense_Mem)
-* [Streams] (wiki/Sense_Pipe)
 
 **Visual/Statistical Tools:**
 These tools are accessible as part of the main UI, and typically involve the
@@ -64,11 +48,10 @@ connected senses.
 * [Histogram](wiki/Vis_Histogram)
 * [Entropy / Alpha Metadata](wiki/Vis_Alpha)
 * [Raw- Image decoding](wiki/Pictune)
-* [Byte-sequence highlighting](wiki/Vis_Sequence)
-* [3D Point Clouds](wiki/Vis_3D)
-* [Space-filling curves](wiki/Vis_Curves)
-* [n-Grams](wiki/Vis_nGram)
-* [Byte-Class Colorization](wiki/Vis_Color)
+* [Byte-sequence highlighting](wiki/Vis_Sequence#byteseq)
+* [3D Views](wiki/Vis_3D)
+* [Mapping Modes](wiki/Vis_Map)
+* [Custom Colorization](wiki/Vis_Color)
 
 **Higher Level Translators:**
 These are similar to sensors in the sense that you manually and explicitly
@@ -78,7 +61,6 @@ translators try to generate higher- level representations of sampled data.
 * [Disassembly (using Capstone)](wiki/Xlt_Disassembly)
 * [ASCII- text](wiki/Xlt_ASCII)
 * [HEX- and numeric view](wiki/Xlt_Hex)
-* [Pipe- based custom classifier](wiki/Xlt_Pipe)
 
 ## Overview<a name="overview"></a>
 

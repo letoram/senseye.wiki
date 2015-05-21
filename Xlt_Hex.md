@@ -16,6 +16,6 @@ used to switch between different decoding views.
 
 * Add support for single- glyph rendering of UTF-8/16/32 in detailed view
 
-* Add support for an esoteric viewing mode that covers some of the encoding schemes
- that are close to (but not really) extinct
+* Add support for an esoteric viewing mode that covers some of the
+ encoding schemes that are close to (but not really) extinct
 

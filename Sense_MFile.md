@@ -14,7 +14,7 @@ limitation is that there is no curve mapping or similar features, you are locked
 to the tile format used (although the size of tiles, and the border between
 tiles are both configurable).
 
-Meta + number- keys can also be used to quick-zoom to a specific tile.
+Meta + number- keys can also be used to quick-zoom to/from a specific tile.
 
 The secondary window here highlights common or deviating parts of each tile.
 Using the cycle- mode button, colors can be inverting from highlighting common
@@ -25,3 +25,9 @@ green is a complete mismatch)
 
  * Mapping to translators is fairly unreliable as the border and tile- format
  mapping into eachother makes the useful data window rather small.
+
+## Planned Changes
+
+ * Step individual tiles to re-align after variable- sized fields
+
+ * Specify starting offset from command-line
