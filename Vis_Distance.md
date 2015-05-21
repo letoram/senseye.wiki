@@ -6,10 +6,11 @@ menu (right-click) and select the view/Distance Tracker option.
 ![ss_disttrack](https://github.com/letoram/senseye/wiki/images/ss_disttrack.png)
 
 It illustrates the distance from a starting offset (initially 0, can be
-changed by clickin in the data window) until the next occurence of each byte value.
+changed by clicking in the data window) until the next occurrence of each byte value.
 
-Though the histogram- highlight function may be a quicker way to recurring patterns
-quicker, this tool helps getting values on the actual distance.
+Although the histogram- highlight function may be a quicker way to recurring patterns
+quicker, this tool helps getting values on the actual distance - to correlate with
+suspected length fields or other identifiers.
 
 ## Notes
 
