@@ -143,7 +143,7 @@ upcoming release.
 
 ## 0.3
 
- * _Visual replay support in sense\_file - taking a file with a list of
+ * _Visual replay support in sense\_file_ - taking a file with a list of
  timestamp,offset,requested,written/read, support drawing data flow in the
  preview window and/or controlling the data window stepping to mimic behavior
  of previous recordings (like strace on open/close/read/write)
