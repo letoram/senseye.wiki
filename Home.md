@@ -142,11 +142,12 @@ This section provides a rough outline of what features are planned for which
 upcoming release.
 
 ## 0.3
+ * _Overlay Support_ - An additional layer of a translator that can be drawn
+ on top of the data layer to provide additional information. The primary use
+ for this is coloring allocated areas drawing symbol information.
 
- * _Visual replay support in sense\_file_ - taking a file with a list of
- timestamp,offset,requested,written/read, support drawing data flow in the
- preview window and/or controlling the data window stepping to mimic behavior
- of previous recordings (like strace on open/close/read/write)
+ * _Debugger Integration Layer_ - Combined sensor and translator that can be
+ used to hook up to other analysis and data engines, e.g. lldb/gdb/ida/radare.
 
  * _Delta support in 3D Point Cloud_ - the current 3d visualizations does not
  add terribly much versus the 2D tools. To help this, we will add specific
@@ -155,11 +156,6 @@ upcoming release.
  * _Scratch-Pad_ - Ability to both manually marking specific offsets as
  interesting for further analysis, and automatically by having the histogram
  and image- matching search functions log search results.
-
- * _DWARF- / LLDB- translator_ - While mem- and file- sensors are useful on
- their own, it would help a lot of we could detect / load debug data and use
- that in a high level translator to see what data maps to where, possibly
- with the option to set data watchpoints for triggering new samples.
 
  * _Common image format translator_ - A translator that looks for magic values
  to common image formats, runs them through some suitable decoder and
