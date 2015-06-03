@@ -141,40 +141,9 @@ updated from navigation, or when a specific position is set as base offset
 This section provides a rough outline of what features are planned for which
 upcoming release.
 
-## 0.3
- * _Overlay Support_ - An additional layer of a translator that can be drawn
- on top of the data layer to provide additional information. The primary use
- for this is coloring allocated areas drawing symbol information.
-
- * _Debugger Integration Layer_ - Combined sensor and translator that can be
- used to hook up to other analysis and data engines, e.g. lldb/gdb/ida/radare.
-
- * _Delta support in 3D Point Cloud_ - the current 3d visualizations does not
- add terribly much versus the 2D tools. To help this, we will add specific
- support for showing previous samples as individual planes along the Z- axis.
-
- * _Scratch-Pad_ - Ability to both manually marking specific offsets as
- interesting for further analysis, and automatically by having the histogram
- and image- matching search functions log search results.
-
- * _Common image format translator_ - A translator that looks for magic values
- to common image formats, runs them through some suitable decoder and
- displays the result in the output window.
-
- * _Lockstep mfile_ - Add support for mfile to step the different tiles at
- different times in order to align
-
- * _Windows port_ - This release should be somewhat after Arcan 0.5, where the
- windows support is improved enough to cover the features that Senseye
- requires.
-
- * _Complete Help Support_ - 0.2 added a quick keybinding help item that shows
- a generic overview of the most important keybindings. This should be extended
- to context-specific completion for translator/sensor/tool specific bindings.
-
 ## 0.4
 
- * _PE / Mach-O  / ELF translator_ - A translator that looks for structure
+ * Mach-O  / ELF translator_ - A translator that looks for structure
  related to common binary formats and shows relevant fields, sections etc.
 
  * _Streaming support_ - Already present in Arcan, enabling streaming x264 of
