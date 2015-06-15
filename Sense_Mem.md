@@ -1,8 +1,8 @@
 # Memory Sensor
 
-The memory sensor is currently only working for linux- systems with a user that
-is allowed to read proc/pid/maps and proc/pid/mem which some configurations may
-prohibit.
+The memory sensor is currently only working for linux and osx, with a calling context
+that is privileged enough to read memory in other processes (typically root). There
+may also be other local protections that prevent this from being allowed altogether.
 
 The control windows looks as follows:
 
@@ -40,3 +40,11 @@ forwards in page-aligned sample-window sizes.
 
 * Using remapped shared memory- tricks for improving acquisition speed but
  sacrificing transparency.
+
+* Abstract the OS specific routines into a separate compilation unit to increase
+ code-reuse.
+
+* Adding a background- analysis option that provides finer control over page-
+ filtering.
+
+* Mouse input
