@@ -1,9 +1,13 @@
 # Picture Tuner
 
+[Demonstration Video](https://www.youtube.com/watch?v=mw5pbcf-zuU)
+
 This tool can be accessed in most data- windows by bringing up the context
 menu (right-click) and select the view/Picture Tuner option.
 
 ![ss_pictune](https://github.com/letoram/senseye/wiki/images/ss_pictune.png)
+
+[This write-up describes some of the work behind this tool in more detail.](http://arcan-fe.com/2015/05/24/digging-for-pixels/)
 
 The tool currently only works with a 3bpp input packing format, and
 is sectioned into three steps:
