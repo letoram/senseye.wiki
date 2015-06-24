@@ -9,12 +9,20 @@ An early design consideration was that by default, r, g and b channels in
 the sampled sensor data should contain actual byte- values and reserve the
 use of the alpha channel for metadata.
 
-Currently, this metadata is focused around block- oriented entropy estimation
-that is useful for finding more and less random, encrypted or compressed
-datablocks. For this to work, meta data mapping should be set in the context
-menu (not always enabled as the operation is costly) and the packing mode
-should be set to 3bpp.
+The contents of the alpha channel depends on the sensor used as source and
+what meta-data mode has been set. The current options are available:
+
+ * None (Fullbright)
+ * Delta Distance - The difference against last update
+ * Entropy - (with varying block sizes)
+ * Pattern Signal - Programmable low-level byte sequences
+
+The delta distance feature is primarily useful for polling sources, like
+the mem-sense with a refresh clock. The screenshot below shows the alpha
+window picking up on a changing byte sequence that would be hard to spot
+with other settings.
+
+![ss_adelta](https://github.com/letoram/senseye/wiki/images/ss_amap_delta.png)
 
 Future uses for the alpha channel will be to signify logical data groups,
-e.g. transfer sizes in file operations and results from low-level pattern
-matching.
+e.g. transfer sizes in file operations.

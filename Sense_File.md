@@ -16,6 +16,25 @@ large (META+LEFT/RIGHT) steps. The size of a small step can be changed
 dynamically (default map to key 1/2 for small and 3/4 for large). You can also
 force- align to a 512-byte boundary (default map to a).
 
+### Enhance Preview
+
+To account for resolution issues with the preview window hiding important
+detail, there is an additional way to provide hints about interesting regions
+at the cost of longer preview generation times. By specifying a sampling hint
+and cutoff level, each preview row will have a histogram generated and compared
+against the histogram of the previous row. If the differences exceeds a
+specified cutoff threshold, the row will be colored accordingly.
+
+![file_previewres](https://github.com/letoram/senseye/wiki/images/ss_file_phigh.png)
+
+This feature is activated when launching the sensor:
+
+        ./sense_file -p0.5 -d ../tests/test.bin
+
+The _p_ argument enables the feature and sets the cutoff (range 0..1) and the
+_d_ argument specifies that all bytes in that row should be used for the
+histogram (costly but more accurate).
+
 ## Recommendations
 
  * Use [ECFS](https://github.com/elfmaster/ecfs) for good snapshotting
@@ -30,7 +49,7 @@ force- align to a 512-byte boundary (default map to a).
 
 ## Planned Changes
 
- * 0.3, using a map with metadata of read(), write() and seek() calls to replay
+ * 0.4, using a map with metadata of read(), write() and seek() calls to replay
  the access timeline to simulate the I/O behavior some specific application had.
 
  * Allow a secondary overlay file to be specified (one that is of the same size
