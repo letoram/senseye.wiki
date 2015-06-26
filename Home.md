@@ -24,6 +24,9 @@ they work, planned changes and suggestions to what they can be used for.
 [Roadmap](#roadmap) of upcoming releases and ideas for the future (may or may
 not happen).
 
+[Changelog](#changelog) of what features that are completed for the next version
+and what has happened in previous ones
+
 ### Features<a name="features"></a>
 Follow the link coupled with each feature entry to get a more detailed
 description about each feature and its current status.
@@ -197,6 +200,10 @@ upcoming release.
  grabbing process memory and there is a whole lot of tricks that could be
  explored on less cooperative programs.
 
+ * Event-triggered version of memory sensor that reacts on specific transformations
+ on known pages (i.e. RX -> W -> RX) or (mmap(+X)) or (mprotect +X)), or highlights
+ new-pages that exceeds certain dimensions (> 4k or similar) and samples on munmap.
+
  * Shader Construction UI - Currently, there are sets of predefined static
  shaders for the data window, the histogram and the point cloud. These should
  really be user-definable at runtime with caching common configuations, allowing
@@ -214,3 +221,25 @@ upcoming release.
  that information, indeed, is beautiful (and would be cool as a digital
  photo-frame kind of thing in place of the wallpaper displays that sci-fi
  promised us ..)
+
+### Changelog
+
+0.3 (under development):
+ * Overlays - It is now possible for a translator to provide a secondary windows that can be toggled and drawn as a translucent layer on top of the data window, adding coloring and meta information.
+ * New sensor feature, distance metadata - For sensors that use the rwstat interface, the alpha (metadata) channel can now be set to indicate which values that have changed from the last update.
+ * Sensor improvements, Msense - OSX memory support and filtering possibly uninteresting (zero- filled)
+or unreadable (dropped since scan) pages.
+ * New translator, xlt_img - Interface for hooking up image decoders for fuzzing and for decoding
+encoded images. Default uses STB\_image.
+ * UI improvements - Reconnect translator windows if the translator dropped, drag-zoom 
+ * Sensor improvements, Mfile - Can now lock- and step individual tiles, There is a 3D comparison feature that shows matching or mismatching bytes for each tile. It is also possible to crete meta-tiles that are a function of various binary operators with other tiles as operands.
+ * Sensor improvements, File - Preview window can now be set to highlight rows with sharp deviations in statistical distribution (easier edge- detection between different types in input file).
+
+0.2:
+ * Translators - It is now possible to connect high-level decoders that track selected cursor position in data window to give more abstract views e.g. Hex, ASCII, Disassembly (using Capstone)
+ * New sensor, MFile – This sensor takes multiple input files of (preferably) the same format and shows them side by side in a tile- style layout, along with a support window that highlights
+ * New measuring tool, Byte Distance – This view looks a lot like the normal histogram, but each bin shows the number of bytes that pass from a set marker position, to the next time each possible value was found.
+ * New visual tool, Picture Tuner – This tool is used for manually and/or automatically finding raw image parameters (stride, color format and so on)
+ * New navigation control, Pattern Matching - Pattern finding using a visual pattern reference (like n-gram based mapping) and/or histograms matching.
+ * Improved seeking / playback control - multiple stepping sizes to chose from, along with the option to align to a specific value.
+ * Improved sensor, File: Now updates preview window progressively, and works a lot better with larger (multiple gigabytes) input sources.
