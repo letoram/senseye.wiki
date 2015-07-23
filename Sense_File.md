@@ -49,8 +49,10 @@ histogram (costly but more accurate).
 
 ## Planned Changes
 
- * 0.4, using a map with metadata of read(), write() and seek() calls to replay
+ * Using a map with metadata of read(), write() and seek() calls to replay
  the access timeline to simulate the I/O behavior some specific application had.
+
+ * Multiple view windows of the same file.
 
  * Allow a secondary overlay file to be specified (one that is of the same size
  as the one being studied), that is used to highlight changes both in preview and
