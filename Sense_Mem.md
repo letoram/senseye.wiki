@@ -23,28 +23,23 @@ forwards in page-aligned sample-window sizes.
 ## Caveats
 
 * Periodic Refresh operates on a best-effort basis, a current read operation
- will not be aborted to restart on a new one.
+ will not be aborted to restart a new one.
 
 * Since this works on live memory, there are many cases where you will see an
  outdated view, like when pages has been mapped in/out or have had their
  permissions changed.
 
-* The control window is only refreshed on key input.
-
 ## Planned Changes
 
-* Using ptrace- style interfaces for acquiring data and for setting watchpoints
+* Process control commands, event driven refresh
 
-* Set an aggregate view that provides a fsense- like preview and allows the
-  data view to jump between segments at will.
+* UI enhancement for periodic state and wraparound indication, and mouse-
+ based page launch/selection.
 
 * Using remapped shared memory- tricks for improving acquisition speed but
  sacrificing transparency.
 
-* Abstract the OS specific routines into a separate compilation unit to increase
- code-reuse.
+* Automatic Mfsense- switch, sample the same address n times with a time or event
+ based trigger. Map these samples into a static mfsense session.
 
-* Adding a background- analysis option that provides finer control over page-
- filtering.
-
-* Mouse input
+* Background analysis of mapped pages in filtered mode (histogram, ...)
