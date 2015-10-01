@@ -14,6 +14,8 @@ works.
 
 **Links / Shortcuts:**
 
+[Presentation slides](https://speakerdeck.com/letoram/senseye).
+
 See a [Demo Video](https://www.youtube.com/watch?v=ALA1W-BL8fA) on youtube.
 
 Get an [Overview](#overview) of components (moving parts).
@@ -146,53 +148,29 @@ upcoming release.
 
 ## 0.4
 
- * Mach-O  / ELF translator_ - A translator that looks for structure
- related to common binary formats and shows relevant fields, sections etc.
+ * UI overhaul, reduce the amount of keybindings and obscure menus. Provide a
+ decent automatic layout instead of being forced to drag/resize around so often.
 
- * _Streaming support_ - Already present in Arcan, enabling streaming x264 of
- live sessions.
+ * Search reference image saving/loading between projects
 
- * _Histogram- stack to sensor pattern_ - Sensors already have support for
- encoding patterns detected in the alpha channel of the transferred sample
- window, but there is currently no way to write / add patterns to detect.
- Combining the histogram- highlight approach for finding byte sequences, we
- still miss a way to stash a highlighted sequence as a pattern.
+ * Integrators, sensors and translators in one for both providing overlay information
+ like symbol- type/name/width, data control (breakpoints,) etc.
 
- * _Execution flow visualization_ - This is another area where 3D might be a
- lot more interesting: Using tracers like ftrace (or a kernel module that
- does PC based profiling on a syscall level) to map execution for selected
- functions, with the XZ plane and a radial layout to show most common
- functions and interactions, and the Y plane to split between privilege
- levels or languages (use a browser as worst- case scenario).
+ * add fault- injector support to all senses, with support for injection pattern
+ control
 
- * _PCAP sensor_ - A sensor that can follow and navigate data-streams in live
- network flows or pcap- formatted dumps, possibly using wireshark as a
- 'middle man'.
+ * xlt_disassembly improvements - integrate unicorn for setting regs and stepping
+ through assembly on code slices, instruction reference lookup and grouping.
 
- * _Packaging_ - It is assumed that the project is stable enough at this point
- to look into packaging for the usual suspects (FBSD, Debian, ...).
+ * PE translator
 
 ## 0.5
 
- * _GDB / LLDB integration_ - While we get DWARF support in 0.3, having more
- interation to the point of spawning connections with sampling controlled from
- a debugger will help.
+ * xlt_audio for compressed and uncompressed audio visualization and playback.
 
- * _QEMU / VirtualBox sensor_ - Since there are plans for QEMU and VBOX
- integration in Arcan 0.5.1, extending this to act as a Senseye sensor should
- be rather easy.
+ * execution tracing (3d graphs etc.) 
 
- * _Memory- sensor proxy_ - Extending the memory sensor to work remotely for
- targets like Android/Mer/ other Linux derivatives remotely, possibly with
- data compression.
-
- * _Performance / Latency graphing_ - Adding a mode to RWstat that packs
- timestamp + source-id (e.g. function) in the sample window instead, and the
- usual round of 2D graphing time between calls etc.
-
- * _Radare2 integration_ - This may happen earlier, but ways to integrate with
- the great Radare framework for switching between 'normal' reversing and
- 'visual', mapping as both a sensor and as a translator.
+ * ELF translator
 
 **Other ideas on the backburner that may/may not happen:**
 
@@ -224,7 +202,7 @@ upcoming release.
 
 ### Changelog
 
-0.3 (under development):
+0.3:
  * Overlays - It is now possible for a translator to provide a secondary windows that can be toggled and drawn as a translucent layer on top of the data window, adding coloring and meta information.
  * New sensor feature, distance metadata - For sensors that use the rwstat interface, the alpha (metadata) channel can now be set to indicate which values that have changed from the last update.
  * Sensor improvements, Msense - OSX memory support and filtering possibly uninteresting (zero- filled)
