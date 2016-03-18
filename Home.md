@@ -1,5 +1,7 @@
 **Welcome to the Senseye wiki!**
 
+![senseye, latest screenshot](https://github.com/letoram/senseye/wiki/images/screenshot.png)
+
 Senseye is a suite of tools for for monitoring, analyzing and visualizing
 everything from static files and crash dumps to live data flows and
 application dynamic memory.
