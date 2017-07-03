@@ -3,16 +3,23 @@
 ![senseye, latest screenshot](https://github.com/letoram/senseye/wiki/images/screenshot.png)
 
 Senseye is a suite of tools for for monitoring, analyzing and visualizing
-everything from static files and crash dumps to live data flows and
-application dynamic memory.
+everything from static files and crash dumps to live data flows and application
+dynamic memory.
 
 Background-wise, it is losely mentioned in a rather confusing article I wrote a
-few years back (search around for _Retooling and Securing Systemic Debugging_)
-as part of some thesis work, and later influenced on ideas presented in [Voyage
-of the reverser](https://www.youtube.com/watch?v=T3qqeP4TdPA)  by _Sergey
-Bratus_ and _Greg Conti_, and on Christopher Domas work on _Cantor Dust_
-which also takes inspiration from [Aldo Cortesi](http://corte.si)s visualization
-works.
+few years back as part of some thesis work ( search around for _Retooling and
+Securing Systemic Debugging_ and _Monitoring Infrastructure Affordances_) and
+later influenced on ideas presented in [Voyage of the
+reverser](https://www.youtube.com/watch?v=T3qqeP4TdPA)  by _Sergey Bratus_ and
+_Greg Conti_, and on Christopher Domas work on _Cantor Dust_ which also takes
+inspiration from [Aldo Cortesi](http://corte.si)s visualization works.
+
+Building / Testing / Running right now is unfortunately an exercise in
+frustration as you need the right combination of an install of the
+[Arcan](https://arcan-fe.com) display server that is used for rendering an IPC
+and the set of senseye scripts and tools themselves. The reason for that is
+that the codebase is currently being refactored and rewritten to fix many of
+the usability issues that exist in the UI.
 
 **Links / Shortcuts:**
 
@@ -42,7 +49,7 @@ should be sampled, periodical refreshing, searching/stepping and so on.
 
 * [Static Files](wiki/Sense_File)
 * [Multiple Files](wiki/Sense_MFile)
-* [Live-Memory] (wiki/Sense_Mem)
+* [Live-Memory](wiki/Sense_Mem)
 
 **Visual/Statistical Tools:**
 These tools are accessible as part of the main UI, and typically involve the
@@ -170,7 +177,7 @@ upcoming release.
 
  * xlt_audio for compressed and uncompressed audio visualization and playback.
 
- * execution tracing (3d graphs etc.) 
+ * execution tracing (3d graphs etc.)
 
  * ELF translator
 
@@ -211,7 +218,7 @@ upcoming release.
 or unreadable (dropped since scan) pages.
  * New translator, xlt_img - Interface for hooking up image decoders for fuzzing and for decoding
 encoded images. Default uses STB\_image.
- * UI improvements - Reconnect translator windows if the translator dropped, drag-zoom 
+ * UI improvements - Reconnect translator windows if the translator dropped, drag-zoom
  * Sensor improvements, Mfile - Can now lock- and step individual tiles, There is a 3D comparison feature that shows matching or mismatching bytes for each tile. It is also possible to crete meta-tiles that are a function of various binary operators with other tiles as operands.
  * Sensor improvements, File - Preview window can now be set to highlight rows with sharp deviations in statistical distribution (easier edge- detection between different types in input file).
 
